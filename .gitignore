@@ -1,0 +1,40 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Neovim 临时文件
+*.swp
+*.swo
+*.swn
+*.un~
+*.bak
+*~
+nvim.log
+
+# 本地运行数据（如果配置在仓库内）
+/.cache/
+/data/
+/state/
+/undo/
+/swap/
+/backup/
+
+# 日志
+*.log
+
+# 本地配置与敏感信息
+/.ai-content/
+/AGENTS.md
+.env
+.env.*
+!.env.example
+/local/
+/lua/config/local.lua
+/lua/config/secrets.lua
+
+# 自动生成的文档索引
+/doc/tags
+
+# Lua 编译产物
+*.luac

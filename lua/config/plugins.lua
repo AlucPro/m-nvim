@@ -1,0 +1,48 @@
+local M = {}
+
+local specs = {
+  { name = "nvim-tree.lua", src = "https://github.com/nvim-tree/nvim-tree.lua" },
+  { name = "render-markdown.nvim", src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+}
+local names = vim.tbl_map(function(spec)
+  return spec.name
+end, specs)
+local root = vim.fn.stdpath("data") .. "/site/pack/core/opt/"
+
+local function installed(name)
+  return vim.fn.isdirectory(root .. name) == 1
+end
+
+-- The first vim.pack call can install missing entries from the lockfile.
+-- Only explicit management commands should reach it.
+vim.api.nvim_create_user_command("PackInstall", function()
+  vim.pack.add(specs, { confirm = false, load = false })
+end, { desc = "Install configured plugins" })
+
+vim.api.nvim_create_user_command("PackUpdate", function()
+  vim.pack.update(names)
+end, { desc = "Review plugin updates" })
+
+vim.api.nvim_create_user_command("PackRestore", function()
+  vim.pack.update(names, { target = "lockfile" })
+end, { desc = "Review changes to match the plugin lockfile" })
+
+local missing = vim.tbl_filter(function(name)
+  return not installed(name)
+end, names)
+if #missing > 0 then
+  local message = "缺少插件 " .. table.concat(missing, ", ") .. "，请运行 :PackInstall 后重启 Neovim"
+  vim.notify(message, vim.log.levels.WARN)
+end
+
+-- Feature modules decide when to load their plugins and how to fall back.
+function M.load(name)
+  if not installed(name) then
+    return false
+  end
+  -- During init, Neovim will source plugin scripts after reading init.lua.
+  vim.cmd.packadd({ name, bang = vim.v.vim_did_init == 0 })
+  return true
+end
+
+return M

@@ -1,0 +1,12 @@
+{
+  "plugins": {
+    "nvim-tree.lua": {
+      "rev": "61f0f36f1bca2447b5c96b7e147c20ad5aa53a70",
+      "src": "https://github.com/nvim-tree/nvim-tree.lua"
+    },
+    "render-markdown.nvim": {
+      "rev": "d0eec75532054052517b493f70d9e804fb40a35c",
+      "src": "https://github.com/MeanderingProgrammer/render-markdown.nvim"
+    }
+  }
+}
