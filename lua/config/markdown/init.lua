@@ -1,4 +1,14 @@
 local api = vim.api
+
+-- Neovim's built-in Markdown ftplugin starts Tree-sitter before our FileType hook.
+for _, lang in ipairs({ "markdown", "markdown_inline" }) do
+  if not vim.treesitter.language.add(lang) then
+    vim.g.filetype_md = "text"
+    vim.notify("缺少 " .. lang .. " 解析器，已切换到纯文本。请检查 :checkhealth vim.treesitter", vim.log.levels.WARN)
+    return
+  end
+end
+
 local ui = require("config.markdown.ui")
 local group = api.nvim_create_augroup("markdown_editing", { clear = true })
 
