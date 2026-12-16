@@ -3,6 +3,8 @@ local M = {}
 local specs = {
   { name = "nvim-tree.lua", src = "https://github.com/nvim-tree/nvim-tree.lua" },
   { name = "render-markdown.nvim", src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+  { name = "snacks.nvim", src = "https://github.com/folke/snacks.nvim" },
+  { name = "which-key.nvim", src = "https://github.com/folke/which-key.nvim" },
 }
 local names = vim.tbl_map(function(spec)
   return spec.name
@@ -26,6 +28,11 @@ end, { desc = "Review plugin updates" })
 vim.api.nvim_create_user_command("PackRestore", function()
   vim.pack.update(names, { target = "lockfile" })
 end, { desc = "Review changes to match the plugin lockfile" })
+
+-- Leave the command line open so Enter confirms and Esc cancels.
+vim.keymap.set("n", "<leader>pi", ":<C-u>PackInstall", { desc = "安装缺失插件" })
+vim.keymap.set("n", "<leader>pu", ":<C-u>PackUpdate", { desc = "预览更新" })
+vim.keymap.set("n", "<leader>pr", ":<C-u>PackRestore", { desc = "按锁文件恢复" })
 
 local missing = vim.tbl_filter(function(name)
   return not installed(name)

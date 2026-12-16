@@ -16,10 +16,17 @@ opt.clipboard = "unnamedplus"
 
 -- Normal-mode shortcuts
 local map = vim.keymap.set
-map("n", "<leader>w", "<Cmd>write<CR>", { desc = "Save file" })
-map("n", "<leader>q", "<Cmd>quit<CR>", { desc = "Close window" })
-map("n", "<leader>sv", "<Cmd>vsplit<CR>", { desc = "Split vertically" })
-map("n", "<leader>ss", "<Cmd>split<CR>", { desc = "Split horizontally" })
+map("n", "<leader>w", "<Cmd>write<CR>", { desc = "保存" })
+map("n", "<leader>q", "<Cmd>quit<CR>", { desc = "关闭窗口" })
+map("n", "<leader>sv", "<Cmd>vsplit<CR>", { desc = "左右分屏" })
+map("n", "<leader>ss", "<Cmd>split<CR>", { desc = "上下分屏" })
+map("n", "<leader>sh", "<C-w>h", { desc = "移到左窗" })
+map("n", "<leader>sj", "<C-w>j", { desc = "移到下窗" })
+map("n", "<leader>sk", "<C-w>k", { desc = "移到上窗" })
+map("n", "<leader>sl", "<C-w>l", { desc = "移到右窗" })
+map("n", "<leader>bn", "<Cmd>bnext<CR>", { desc = "下一个" })
+map("n", "<leader>bp", "<Cmd>bprevious<CR>", { desc = "上一个" })
+map("n", "<leader>bi", "<Cmd>file<CR>", { desc = "文件信息" })
 map("n", "<Esc>", "<Cmd>nohlsearch<CR>", { desc = "Clear search highlight" })
 
 -- Reload external changes only when the buffer has no unsaved edits.

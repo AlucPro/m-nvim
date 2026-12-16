@@ -73,7 +73,7 @@ function M.attach(buf)
   if available then
     vim.keymap.set("n", "<leader>mm", "<Cmd>RenderMarkdown buf_toggle<CR>", {
       buffer = buf,
-      desc = "Toggle Markdown rendering for this document",
+      desc = "排版或源码",
     })
   end
 end

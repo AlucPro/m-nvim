@@ -36,7 +36,19 @@ api.nvim_create_autocmd("FileType", {
         return vim.v.count == 0 and "g" .. key or key
       end, { buffer = event.buf, expr = true, desc = "Move by screen line unless counted" })
     end
-    vim.keymap.set("n", "<leader>mx", toggle_task, { buffer = event.buf, desc = "Toggle Markdown task" })
+    local function map(key, action, desc)
+      vim.keymap.set("n", key, action, { buffer = event.buf, desc = desc })
+    end
+    map("<leader>mx", toggle_task, "勾选任务")
+    map("<leader>mvw", "<Cmd>setlocal wrap!<CR>", "折行与居中")
+    map("<leader>mvl", "<Cmd>setlocal linebreak!<CR>", "按词折行")
+    if vim.bo[event.buf].buftype == "" then
+      local function outline()
+        require("config.markdown.outline").open()
+      end
+      map("<C-g>", outline, "章节提纲")
+      map("<leader>mg", outline, "章节提纲")
+    end
     ui.apply()
     require("config.markdown.render").attach(event.buf)
   end,

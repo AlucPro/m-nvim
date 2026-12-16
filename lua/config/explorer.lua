@@ -1,5 +1,5 @@
 local toggle = "<leader>e"
-local opts = { desc = "Toggle file explorer" }
+local opts = { desc = "目录树" }
 
 if not require("config.plugins").load("nvim-tree.lua") then
   vim.keymap.set("n", toggle, "<Cmd>Lexplore<CR>", opts)

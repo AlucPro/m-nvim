@@ -89,11 +89,12 @@ local function refresh(win, buf)
   elseif managed then
     vim.w[win].note_fit = nil
     opt.foldexpr = "0"
-    -- Changing to manual otherwise preserves the old closed folds.
-    api.nvim_win_call(win, function()
-      vim.fn.foldlevel(1)
-    end)
+    -- An inactive window may defer recomputing foldexpr while typing in a
+    -- float. Discard only the folds inherited from our expression.
     opt.foldmethod = "manual"
+    api.nvim_win_call(win, function()
+      vim.cmd("normal! zE")
+    end)
     opt.foldtext = "foldtext()"
   end
 end

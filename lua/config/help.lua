@@ -60,6 +60,7 @@ local function open()
 
   local buf = api.nvim_create_buf(false, true)
   vim.bo[buf].bufhidden = "wipe"
+  vim.bo[buf].filetype = "m-nvim-help"
   populate(buf, lines)
   vim.bo[buf].modifiable = false
   vim.bo[buf].readonly = true
@@ -97,4 +98,4 @@ api.nvim_create_autocmd("VimResized", {
 })
 
 api.nvim_create_user_command("MHelp", open, { desc = "Show m-nvim shortcuts" })
-vim.keymap.set("n", "<leader>?", open, { desc = "Show m-nvim shortcuts" })
+vim.keymap.set("n", "<leader>?", open, { desc = "使用说明" })
