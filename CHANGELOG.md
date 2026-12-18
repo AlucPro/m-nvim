@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Code highlighting** — Highlight Python, JavaScript, TypeScript, SQL and Go in source files and Markdown code blocks.
+
 ## v0.1.0 — 2026-12-16
 
 - **Markdown reading and editing** — Read formatted notes and edit the source directly on the current line.

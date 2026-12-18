@@ -24,6 +24,12 @@ git clone https://github.com/AlucPro/m-nvim.git "$config" &&
 
 The first run may list missing plugins before installing them. Normal startup never downloads plugins.
 
+### Code highlighting
+
+Python, JavaScript, TypeScript, SQL and Go use Tree-sitter in source files and labeled Markdown fences. Short labels such as `py`, `js`, `ts` and `golang` work too.
+
+To build the parsers, [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter#requirements) needs `tree-sitter-cli` 0.26.1 or later, a C compiler, `curl` and `tar`. On macOS with Command Line Tools, run `brew install tree-sitter-cli`, then run `:PackInstall` in m-nvim and restart. Without the parsers, source files keep Neovim’s built-in syntax highlighting. After changing the plugin version, restart and run `:TSUpdate` to sync installed parsers.
+
 ### Try the field notes
 
 Run this in the same shell to open a temporary copy of the [sample project](examples/field-notes/README.md).

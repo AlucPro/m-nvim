@@ -24,6 +24,12 @@ git clone https://github.com/AlucPro/m-nvim.git "$config" &&
 
 首次运行可能先提示插件缺失，随后开始安装。日常启动不会自动下载插件。
 
+### 代码高亮
+
+Python、JavaScript、TypeScript、SQL 和 Go 源码与标明语言的 Markdown 代码块共用 Tree-sitter 高亮。代码块也支持 `py`、`js`、`ts` 和 `golang` 等写法。
+
+[nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter#requirements) 编译解析器需要 `tree-sitter-cli` 0.26.1 或以上版本、C 编译器、`curl` 和 `tar`。已安装命令行开发工具的 macOS 用户可运行 `brew install tree-sitter-cli`，再在 m-nvim 中执行 `:PackInstall` 并重启。缺少解析器时，源码保留 Neovim 自带的语法高亮。更换插件版本后，重启并运行 `:TSUpdate` 同步已安装的解析器。
+
 ### 试用观星手册
 
 在同一个终端里执行以下命令，打开[示例项目](examples/field-notes/README.md)的临时副本。

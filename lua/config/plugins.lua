@@ -2,6 +2,7 @@ local M = {}
 
 local specs = {
   { name = "nvim-tree.lua", src = "https://github.com/nvim-tree/nvim-tree.lua" },
+  { name = "nvim-treesitter", src = "https://github.com/nvim-treesitter/nvim-treesitter" },
   { name = "render-markdown.nvim", src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
   { name = "snacks.nvim", src = "https://github.com/folke/snacks.nvim" },
   { name = "which-key.nvim", src = "https://github.com/folke/which-key.nvim" },
@@ -19,6 +20,7 @@ end
 -- Only explicit management commands should reach it.
 vim.api.nvim_create_user_command("PackInstall", function()
   vim.pack.add(specs, { confirm = false, load = false })
+  require("config.highlight").install()
 end, { desc = "Install configured plugins" })
 
 vim.api.nvim_create_user_command("PackUpdate", function()

@@ -92,12 +92,21 @@
 - `nvim "项目目录"` 打开目录并设为当前标签页的工作目录
 - `nvim README.md` 直接编辑文件，默认不展开左树
 
+## 代码高亮
+
+Python、JavaScript、TypeScript、SQL 和 Go 源码打开后自动高亮。
+Markdown 代码块在起始围栏后写 python、js、ts、sql 或 go 即可。
+也支持 py、javascript、typescript 和 golang。
+用 :Inspect 查看光标处的高亮组。缺少解析器时源码仍有基础高亮。
+安装 tree-sitter-cli 和 C 编译器后，执行 :PackInstall 并重启。
+更换 nvim-treesitter 版本后，重启并执行 :TSUpdate 同步解析器。
+
 ## 插件管理
 
 空格 p 进入插件组。选中操作后先填入命令行，按回车执行或 Esc 取消。
 
 - `空格 pi / pu / pr` 分别填入安装、更新、恢复命令
-- `:PackInstall` 安装缺少的插件，完成后重启
+- `:PackInstall` 安装缺少的插件和高亮解析器，完成后重启
 - `:PackUpdate` 获取更新，预览版本差异
 - `:PackRestore` 按当前锁文件恢复插件版本
 - `:write / :quit` 在版本预览中确认或取消，切换版本后重启
